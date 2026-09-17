@@ -1,0 +1,8 @@
+# This repo publishes ONLY the compiled site -- the raw .md sources,
+# PDFs, and per-question images stay on disk (the Qbank app reads them
+# directly) but are never tracked here.
+/*
+!/index.html
+!/exercises.html
+!/lectures.html
+!/.gitignore
