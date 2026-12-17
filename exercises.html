@@ -621,4 +621,27 @@ if(!FLAT.length){
   route();
 }
 </script>
+<style>
+.qb-width{position:fixed;right:12px;bottom:10px;z-index:25;display:flex;align-items:center;gap:6px;
+  font:600 13px system-ui,sans-serif;color:#3d6b64;background:#f3f4f0;border:1px solid #d6d9d2;
+  border-radius:14px;padding:3px 9px;opacity:.55}
+.qb-width:hover,.qb-width:focus-within{opacity:1}
+.qb-width input{width:0;opacity:0;transition:width .15s;margin:0;accent-color:#3d6b64}
+.qb-width:hover input,.qb-width:focus-within input{width:130px;opacity:1}
+@media (max-width:760px){.qb-width{display:none}}
+@media print{.qb-width{display:none}}
+</style>
+<div class="qb-width" title="Text width (double-click: the default)"><span aria-hidden="true">&#8596;</span>
+<input type="range" id="qb-width" min="420" max="1800" step="10" aria-label="Text width"></div>
+<script>
+(function(){
+  var K='qbank.pagewidth', root=document.documentElement, r=document.getElementById('qb-width');
+  var base=parseInt(getComputedStyle(root).getPropertyValue('--read-page-width'))||860;
+  function set(v){root.style.setProperty('--read-page-width',v+'px');r.value=v;}
+  var saved=null; try{saved=parseInt(localStorage.getItem(K));}catch(e){}
+  set(saved||base);
+  r.addEventListener('input',function(){set(+r.value);try{localStorage.setItem(K,r.value);}catch(e){}});
+  r.parentNode.addEventListener('dblclick',function(){set(base);try{localStorage.removeItem(K);}catch(e){}});
+})();
+</script>
 </body></html>
